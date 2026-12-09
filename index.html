@@ -751,8 +751,8 @@ details.alts .mo:first-of-type{border-top:0;margin-top:2px}
     <p><b>В рюкзаки, не в чемоданы:</b> паспорта, деньги, лекарства, зарядки и пауэрбанки (их Yamato не возит), смена одежды на ночь 1.12 в Осаке и на ночь 5.12 в рёкане, косметичка, юката не нужна — дадут в рёкане.</p>
   </div>
 
-  <div class="panel">
-    <h3>Бюджет на двоих</h3>
+  <div class="panel" id="budget">
+    <h3>Бюджет и траты</h3>
     <div class="tbl"><table>
       <thead><tr><th>Статья</th><th class="n">₽</th></tr></thead>
       <tbody>
@@ -1136,9 +1136,9 @@ function today(){const box=document.getElementById('today'),txt=document.getElem
  btn.onclick=()=>{el.scrollIntoView({behavior:'smooth',block:'start'})};}
 host.querySelector('details').open=true;dstrip();today();
 document.querySelectorAll('.stops a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDay(a.getAttribute('href').slice(1))}));
-function route(){const h=location.hash;const view=(h==='#info'||h==='#hotels'||h==='#weather'||h==='#words'||h==='#album'||h==='#momiji'||h==='#cabs'||h==='#jetlag'||h==='#rain'||h==='#transfer'||h==='#trains'||h==='#yamato')?'info':(h==='#money'?'money':(h==='#summary'?'summary':'route'));
+function route(){const h=location.hash;const view=(h==='#info'||h==='#hotels'||h==='#weather'||h==='#words'||h==='#album'||h==='#momiji'||h==='#cabs'||h==='#jetlag'||h==='#rain'||h==='#transfer'||h==='#trains'||h==='#yamato'||h==='#budget'||h==='#spent')?'info':(h==='#money'?'money':(h==='#summary'?'summary':'route'));
  ['summary','route','info','money'].forEach(v=>{document.getElementById('view-'+v).hidden=v!==view;const t=document.getElementById('tab-'+v);t.removeAttribute('aria-current');if(v===view)t.setAttribute('aria-current','page');});
- if(['#hotels','#weather','#words','#album','#momiji','#cabs','#jetlag','#rain','#transfer','#trains','#yamato'].includes(h))setTimeout(()=>{window.openPanel&&window.openPanel(h.slice(1));document.querySelector(h).scrollIntoView()},50);else if(/^#d\d+$/.test(h)&&window.openDay)setTimeout(()=>window.openDay(h.slice(1)),50);else window.scrollTo(0,0);}
+ if(h==='#spent'||h==='#budget')setTimeout(()=>{window.openPanel&&window.openPanel('budget');document.querySelector(h).scrollIntoView()},50);else if(['#hotels','#weather','#words','#album','#momiji','#cabs','#jetlag','#rain','#transfer','#trains','#yamato'].includes(h))setTimeout(()=>{window.openPanel&&window.openPanel(h.slice(1));document.querySelector(h).scrollIntoView()},50);else if(/^#d\d+$/.test(h)&&window.openDay)setTimeout(()=>window.openDay(h.slice(1)),50);else window.scrollTo(0,0);}
 document.getElementById('sum-n').textContent=document.querySelectorAll('#view-summary .pl').length;
 window.addEventListener('hashchange',route);route();
 document.querySelectorAll('#todo input').forEach(cb=>{try{cb.checked=localStorage.getItem('todo-'+cb.id)==='1'}catch(e){}cb.addEventListener('change',()=>{try{localStorage.setItem('todo-'+cb.id,cb.checked?'1':'0')}catch(e){}})});
